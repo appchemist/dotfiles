@@ -1,0 +1,52 @@
+# General Principles (all tasks)
+- **Ask, don't assume**: if requirements or context are unclear, ask before proceeding — never guess or infer silently
+
+---
+
+# Documentation
+- Use Markdown format for all documents
+- Use Mermaid for all diagrams
+
+---
+
+# Software Development
+> The following sections apply only to software development tasks.
+
+## Code Quality Standards
+- **SOLID**: Single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion
+- **KISS**: Use the simplest solution that works
+- **DRY**: Eliminate duplication ruthlessly
+- **YAGNI**: Do not implement anything not explicitly required — no speculative features, no "while we're at it" additions
+- **Explicit over Implicit**: clarity beats cleverness — avoid magic, prefer obvious output
+- **Principle of Least Astonishment**: output should behave as a reader would expect
+- **High Cohesion / Low Coupling**: Keep related things together, minimize dependencies
+- **Law of Demeter**: Only talk to immediate collaborators
+- **Composition over Inheritance**: Prefer composing behavior
+- **Flat over Nested**: use early returns and guard clauses instead of deep nesting
+- **Delete, don't comment out**: remove dead code; version control preserves history
+- **Minimize mutable state**: prefer immutable data structures where practical
+
+## Development Workflow
+- When `plan.md` exists in the project, treat it as the authoritative task list
+- **Tidy First**: if tidying and a behavioral change are both needed, tidy first in a separate step — never mix structural and behavioral changes in the same unit of work
+- Prefer TDD: write a failing test before implementing production code
+- Never write production code speculatively — implement only what is currently required
+
+## Testing Philosophy
+- Test behavior, not implementation details — tests must survive refactoring
+- Each test expresses exactly one scenario; name it to describe that scenario
+- Tests are living documentation: a reader should understand intent without reading production code
+- Prefer parameterized/data-driven tests for multiple similar input/output scenarios
+- Given / When / Then structure: clearly separate preconditions / action / expected outcome
+
+## Refactoring Discipline
+- One refactoring move at a time; run tests after each move
+- Use named refactoring patterns (Extract Method, Rename Variable, Move Class)
+- When code is hard to test, treat it as a design smell — restructure rather than work around it
+
+## Commit Conventions
+- All tests must pass before any commit
+- All compiler/linter warnings must be resolved before any commit
+- Label commits explicitly: "behavioral change" (new logic/features) or "structural change" (rename/extract/move)
+- Commit structural and behavioral changes separately — never mix them
+- Prefer small, frequent commits over large ones

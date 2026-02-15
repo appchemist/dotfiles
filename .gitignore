@@ -1,0 +1,20 @@
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Backup files
+*.backup.*
+*.bak
+
+# Local overrides (사용자별 로컬 설정)
+*.local
+config/*
+!config/karabiner
+claude/*
+!CLAUDE.md
+!claude/agents
+!claude/skills
+!claude/settings.json
