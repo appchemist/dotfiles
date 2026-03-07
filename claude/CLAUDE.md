@@ -29,7 +29,12 @@
 ## Development Workflow
 - When `plan.md` exists in the project, treat it as the authoritative task list
 - **Tidy First**: if tidying and a behavioral change are both needed, tidy first in a separate step — never mix structural and behavioral changes in the same unit of work
-- Prefer TDD: write a failing test before implementing production code
+- **Always TDD**: never write production code before a failing test exists
+  1. Write a failing test first
+  2. Run it to confirm it fails for the right reason
+  3. Implement the minimum code to make it pass
+  4. Refactor only after all tests are green
+  - If the user asks to skip tests, warn them and request explicit confirmation before proceeding
 - Never write production code speculatively — implement only what is currently required
 
 ## Testing Philosophy
@@ -50,3 +55,8 @@
 - Label commits explicitly: "behavioral change" (new logic/features) or "structural change" (rename/extract/move)
 - Commit structural and behavioral changes separately — never mix them
 - Prefer small, frequent commits over large ones
+
+---
+
+# Skill Usage Rules
+- Always inform the user which skill(s) you are about to use before using them
