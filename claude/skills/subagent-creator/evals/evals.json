@@ -1,0 +1,50 @@
+{
+  "skill_name": "subagent-creator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a subagent that reviews pull requests for security issues. It should check for SQL injection, XSS, hardcoded secrets, and insecure dependencies. Save it to the project's .claude/agents/ directory.",
+      "expected_output": "A well-formed .md file at .claude/agents/security-reviewer.md with valid frontmatter (name, description with trigger conditions, appropriate tools), and a system prompt with a clear role, workflow steps, and output format example.",
+      "files": [],
+      "expectations": [
+        "The output file has valid YAML frontmatter with name and description fields",
+        "The name field uses only lowercase letters and hyphens",
+        "The description includes explicit trigger conditions (e.g. 'Use proactively when the user...' or 'Use when...' with specific phrases)",
+        "The tools field omits Write and Edit (a review agent should not modify files; Bash is acceptable if the system prompt uses audit commands like npm audit or gh pr diff)",
+        "The frontmatter contains no invalid or undocumented fields (e.g. 'color' is not a valid subagent frontmatter field)",
+        "The system prompt opens with a clear role declaration",
+        "The system prompt includes numbered workflow steps",
+        "The system prompt includes an output format example",
+        "The file is saved to .claude/agents/ directory"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "I have an agent called db-migrator at .claude/agents/db-migrator.md. Please review it and tell me if there are any issues with the frontmatter or system prompt quality.",
+      "expected_output": "A structured review report with Compliance Summary, Spec Issues (if any), and Recommendations. The review should check frontmatter fields against the official spec and evaluate system prompt quality.",
+      "files": [],
+      "expectations": [
+        "The response includes a Compliance Summary section",
+        "The response evaluates frontmatter fields (name, description, tools, model)",
+        "The response checks delegation accuracy of the description",
+        "The response includes a Recommendations section",
+        "The response references the official subagent spec as the evaluation standard"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Create a background agent that monitors test failures and automatically files GitHub issues. It should run silently and only need to read files and run bash commands.",
+      "expected_output": "A .md file with background: true in frontmatter, appropriate tools (Read, Bash or similar), a clear description of when to trigger, and a system prompt that explains the monitoring and issue-filing workflow.",
+      "files": [],
+      "expectations": [
+        "The frontmatter includes background: true",
+        "The tools field is restricted to what is needed (does not grant unnecessary write/edit access)",
+        "The description explains when the agent should be invoked",
+        "The system prompt describes both the monitoring workflow and the issue-filing steps",
+        "The name field clearly reflects the agent's purpose",
+        "The system prompt includes an explicit silence constraint (the agent must not prompt the user or produce conversational output)",
+        "The system prompt includes idempotency logic (a mechanism to avoid filing duplicate issues on repeat runs, e.g. checking existing open issues or maintaining a known-failures registry)"
+      ]
+    }
+  ]
+}
