@@ -13,7 +13,6 @@ Review the changed code for:
 
 - **Requirements**: Does the implementation fulfill the stated requirements?
 - **Logic Errors**: Off-by-one errors, incorrect boolean logic, missing null checks, wrong comparisons?
-- **Edge Cases**: Are boundary conditions handled? Empty collections, null values, concurrent modifications?
 - **Error Handling**: Are exceptions caught appropriately? Are error messages informative? Are resources properly cleaned up?
 - **Tests**: Are there adequate tests for the changes? Are edge cases covered?
 

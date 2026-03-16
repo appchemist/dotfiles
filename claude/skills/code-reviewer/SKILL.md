@@ -1,6 +1,6 @@
 ---
 name: code-reviewer
-description: "Orchestrates a thorough code review pipeline. Use when the user requests a code review, says '코드 리뷰', 'review my code', or proactively after implementing features, fixing bugs, or refactoring. Run all dimension reviewers (readability, architecture, performance, security, correctness) in parallel and synthesize findings into a final report."
+description: "Orchestrates a thorough code review pipeline. Use when the user requests a code review, says '코드 리뷰', 'review my code', or proactively after implementing features, fixing bugs, or refactoring. Run all dimension reviewers (readability, architecture, performance, security, correctness, edge-case) in parallel and synthesize findings into a final report."
 allowed-tools: Glob, Grep, Read, Bash
 model: sonnet
 ---
@@ -34,14 +34,15 @@ Produce a Code Understanding Summary:
 
 Immediately after producing the summary, launch ALL five reviewers **at the same time** using the Agent tool. Pass the Code Understanding Summary to each reviewer as context.
 
-The five reviewers are bundled in this skill's `agents/` directory:
+The six reviewers are bundled in this skill's `agents/` directory:
 - `readability-reviewer` — naming, complexity, size, comments
 - `architecture-reviewer` — SOLID, clean architecture, code smells, design patterns
 - `performance-reviewer` — time/space complexity, I/O, concurrency
 - `security-reviewer` — injection, auth, sensitive data, dependencies
-- `correctness-reviewer` — logic errors, edge cases, error handling, tests
+- `correctness-reviewer` — logic errors, error handling, tests
+- `edge-case-reviewer` — boundary conditions, null/missing data, state transitions, concurrency edge cases
 
-Do not run them sequentially. Launch all five in a single message with parallel Agent tool calls.
+Do not run them sequentially. Launch all six in a single message with parallel Agent tool calls.
 
 ## Step 3: Synthesize
 
@@ -58,6 +59,7 @@ Once all five reviewers return, combine their findings into one final report:
 | Performance    | [🔴/🟡/✅] | [count] |
 | Security       | [🔴/🟡/✅] | [count] |
 | Correctness    | [🔴/🟡/✅] | [count] |
+| Edge Cases     | [🔴/🟡/✅] | [count] |
 
 ### Critical Issues
 [🔴 items from all reviewers — must fix before merge]
