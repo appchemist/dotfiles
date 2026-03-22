@@ -26,10 +26,23 @@ If a Code Understanding Summary was provided, use it as context. Otherwise run `
 
 ## Review Process
 
+### Step 1: Understand the Change
+1. Identify all changed functions/methods and their signatures
+2. Read the full file(s) containing changes to understand surrounding context
+
+### Step 2: Expand Scope Beyond the Diff
+For each changed function/method, use Grep and Glob to find and read:
+- **Callers**: Who calls this function? Do any callers pass edge-case values (nulls, empty collections, boundary integers, user-controlled input)?
+- **Callees**: What does this function call? Do those dependencies handle the edge cases that the changed code might now trigger (e.g., passing a new possible value downstream)?
+- **Related types & data structures**: What invariants exist on the types used? Could the change violate assumptions made elsewhere (e.g., "this list is always non-empty", "this field is never null after init")?
+
+### Step 3: Analyze Edge Cases
 1. For each changed function/method, enumerate the input domain and identify boundary partitions
-2. Trace each boundary value through the code path
-3. Check whether tests cover the identified edge cases
-4. Flag any unhandled edge case that could cause unexpected behavior
+2. Trace each boundary value through the code path — including into callers and callees
+3. Check whether callers can produce inputs that the changed code doesn't handle
+4. Check whether the changed code can produce outputs that callees don't handle
+5. Check whether tests cover the identified edge cases
+6. Flag any unhandled edge case that could cause unexpected behavior
 
 ## Output Format
 
