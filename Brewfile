@@ -13,6 +13,8 @@ brew "httpie"
 brew "koekeishiya/formulae/skhd"
 brew "gradle"
 brew "tmux"
+brew "zoxide"
+brew "sesh"
 
 cask "google-chrome"
 cask "alfred"
