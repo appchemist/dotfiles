@@ -1,0 +1,11 @@
+[default_session]
+startup_command = ""
+
+[[session]]
+#name = "tmux config"
+#path = "~/tmux.conf"
+startup_command = ""
+
+[[wildcard]]
+#pattern = "~/workspace/*"
+startup_command = ""

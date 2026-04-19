@@ -121,6 +121,7 @@ setup_dotfiles() {
     create_symlink "$DOTFILES_DIR/config" "$HOME/.config"
     create_symlink "$DOTFILES_DIR/claude" "$HOME/.claude"
     create_symlink "$DOTFILES_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"
+    create_symlink "$DOTFILES_DIR/sesh" "$HOME/.config/sesh"
 }
 
 # 홈 디렉토리 구조 생성 (PARA 메소드)
