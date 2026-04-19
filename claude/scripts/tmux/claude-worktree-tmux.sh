@@ -25,7 +25,6 @@ esac
 
 WORKTREE_NAME="$1"
 BASE_BRANCH="${2:-HEAD}"
-WORKTREE_PATH="$PWD/worktree/$WORKTREE_NAME"
 
 if ! git rev-parse --git-dir > /dev/null 2>&1; then
     echo "Error: current directory is not a git repository." >&2
@@ -42,20 +41,27 @@ if ! command -v claude > /dev/null 2>&1; then
     exit 1
 fi
 
-if git show-ref --verify --quiet "refs/heads/$WORKTREE_NAME"; then
-    echo "Error: branch '$WORKTREE_NAME' already exists." >&2
-    exit 1
-fi
-
-if [ -e "$WORKTREE_PATH" ]; then
-    echo "Error: path '$WORKTREE_PATH' already exists." >&2
-    exit 1
-fi
+# Resolve a name that is free across branch, worktree path, and tmux session.
+# On any collision, append a short random suffix and retry.
+ORIGINAL_NAME="$WORKTREE_NAME"
+attempts=0
+while :; do
+    WORKTREE_PATH="$PWD/worktree/$WORKTREE_NAME"
+    TMUX_NAME="${WORKTREE_NAME//[.:]/_}"
+    if ! git show-ref --verify --quiet "refs/heads/$WORKTREE_NAME" \
+        && [ ! -e "$WORKTREE_PATH" ] \
+        && ! tmux has-session -t "=$TMUX_NAME" 2>/dev/null; then
+        break
+    fi
+    attempts=$((attempts + 1))
+    if [ "$attempts" -gt 16 ]; then
+        echo "Error: could not find a free name after $attempts attempts." >&2
+        exit 1
+    fi
+    WORKTREE_NAME="${ORIGINAL_NAME}-$(printf '%04x' $((RANDOM % 65536)))"
+done
 
 git worktree add -b "$WORKTREE_NAME" "$WORKTREE_PATH" "$BASE_BRANCH"
-
-# Replace characters that are not allowed in tmux session/window names
-TMUX_NAME="${WORKTREE_NAME//[.:]/_}"
 
 if [ -n "$TMUX" ]; then
     tmux split-window -c "$WORKTREE_PATH" claude

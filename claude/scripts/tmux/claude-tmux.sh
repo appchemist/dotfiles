@@ -1,4 +1,5 @@
-claude-tmux.sh - Launch Claude Code inside tmux for agent team support
+#!/bin/bash
+# claude-tmux.sh - Launch Claude Code inside tmux for agent team support
 # =============================================================================
 # Usage:
 #   claude-tmux [session-name] [working-directory]
@@ -9,45 +10,66 @@ claude-tmux.sh - Launch Claude Code inside tmux for agent team support
 #   claude-tmux my-project ~/code   # Named session, specific dir
 # =============================================================================
 
+set -e
+
+usage() {
+    echo "Usage: $(basename "$0") [session-name] [working-directory]"
+    echo ""
+    echo "  Launch Claude Code inside a tmux session."
+    echo "  session-name defaults to 'claude'."
+    echo "  working-directory defaults to the current directory."
+}
+
+case "${1:-}" in
+    -h|--help)
+        usage
+        exit 0
+        ;;
+esac
+
+if [ $# -gt 2 ]; then
+    usage >&2
+    exit 1
+fi
+
 SESSION_NAME="${1:-claude}"
-WORK_DIR="${2:-$(pwd)}"
+WORK_DIR="${2:-$PWD}"
 
-# Check dependencies
-if ! command -v tmux &>/dev/null; then
-    echo "Error: tmux is not installed. Install with: brew install tmux"
+if ! command -v tmux > /dev/null 2>&1; then
+    echo "Error: tmux is not installed. Install with: brew install tmux" >&2
     exit 1
 fi
 
-if ! command -v claude &>/dev/null; then
-    echo "Error: claude CLI is not installed."
+if ! command -v claude > /dev/null 2>&1; then
+    echo "Error: claude CLI is not installed." >&2
     exit 1
 fi
 
-# Check if already inside tmux
+if [ ! -d "$WORK_DIR" ]; then
+    echo "Error: working directory '$WORK_DIR' does not exist." >&2
+    exit 1
+fi
+
+# Already inside tmux: launch claude in the current pane.
 if [ -n "$TMUX" ]; then
     echo "Already inside tmux session. Launching Claude Code directly..."
     echo "Agent team panes will auto-split in this session."
-    cd "$WORK_DIR" && claude
-    exit 0
+    cd "$WORK_DIR"
+    exec claude
 fi
 
-# Check if session already exists
+# On name conflict, append a random suffix until we find a free session name.
 if tmux has-session -t "$SESSION_NAME" 2>/dev/null; then
-    echo "Attaching to existing tmux session: $SESSION_NAME"
-    tmux attach-session -t "$SESSION_NAME"
-    exit 0
+    BASE_NAME="$SESSION_NAME"
+    while tmux has-session -t "$SESSION_NAME" 2>/dev/null; do
+        SUFFIX=$(LC_ALL=C tr -dc 'a-z0-9' < /dev/urandom | head -c 4)
+        SESSION_NAME="${BASE_NAME}-${SUFFIX}"
+    done
+    echo "Session '$BASE_NAME' already exists; using '$SESSION_NAME' instead." >&2
 fi
 
-# Create new tmux session and launch Claude Code
+# Create a new session with claude as the initial command.
 echo "Starting tmux session '$SESSION_NAME' in $WORK_DIR..."
-tmux new-session -d -s "$SESSION_NAME" -c "$WORK_DIR"
-
-# Set session-specific options for Claude agent teams
-tmux set-option -t "$SESSION_NAME" remain-on-exit off
+tmux new-session -d -s "$SESSION_NAME" -c "$WORK_DIR" claude
 tmux set-option -t "$SESSION_NAME" mouse on
-
-# Send the claude command to the session
-tmux send-keys -t "$SESSION_NAME" "claude" Enter
-
-# Attach to the session
-tmux attach-session -t "$SESSION_NAME"
+exec tmux attach-session -t "$SESSION_NAME"
