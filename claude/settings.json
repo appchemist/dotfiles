@@ -20,7 +20,7 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "node $HOME/.claude/hud/omc-hud.mjs"
+    "command": "node $HOME/.claude/hud/hud.mjs"
   },
   "enabledPlugins": {
     "ralph-loop@claude-plugins-official": true,

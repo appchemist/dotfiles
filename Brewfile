@@ -12,6 +12,7 @@ brew "zplug"
 brew "httpie"
 brew "koekeishiya/formulae/skhd"
 brew "gradle"
+brew "tmux"
 
 cask "google-chrome"
 cask "alfred"

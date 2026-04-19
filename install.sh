@@ -78,6 +78,17 @@ install_powerlevel10k() {
     fi
 }
 
+# TPM (Tmux Plugin Manager) 설치
+install_tpm() {
+    local tpm_dir="$HOME/.tmux/plugins/tpm"
+    if [ ! -d "$tpm_dir" ]; then
+        log_info "TPM (Tmux Plugin Manager) 설치 중..."
+        git clone https://github.com/tmux-plugins/tpm "$tpm_dir"
+    else
+        log_info "TPM이 이미 설치되어 있습니다."
+    fi
+}
+
 # SDKMAN 설치
 install_sdkman() {
     if [ ! -d "$HOME/.sdkman" ]; then
@@ -94,6 +105,7 @@ install_dependencies() {
     install_brew_packages
     install_oh_my_zsh
     install_powerlevel10k
+    install_tpm
     install_sdkman
 }
 
@@ -108,6 +120,7 @@ setup_dotfiles() {
     create_symlink "$DOTFILES_DIR/gitignore_global" "$HOME/.gitignore_global"
     create_symlink "$DOTFILES_DIR/config" "$HOME/.config"
     create_symlink "$DOTFILES_DIR/claude" "$HOME/.claude"
+    create_symlink "$DOTFILES_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"
 }
 
 # 홈 디렉토리 구조 생성 (PARA 메소드)

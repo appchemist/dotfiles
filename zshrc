@@ -147,6 +147,8 @@ zplug load
 ################# alias #################
 alias hbu="brew upgrade; brew cleanup"
 alias python=python3
+alias ct="$HOME/.claude/scripts/tmux/claude-tmux.sh"
+alias cwt="$HOME/.claude/scripts/tmux/claude-worktree-tmux.sh"
 #########################################
 
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
