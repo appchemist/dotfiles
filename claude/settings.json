@@ -15,6 +15,42 @@
             "command": "bash $HOME/.claude/hooks/java-version-check.sh"
           }
         ]
+      },
+      {
+        "type": "command",
+        "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh PreToolUse"
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh UserPromptSubmit"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh Stop"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh Notification"
+          }
+        ]
       }
     ]
   },
