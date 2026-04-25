@@ -129,8 +129,6 @@ zplug "plugins/colorize", from:oh-my-zsh
 zplug "plugins/git", from:oh-my-zsh
 zplug "plugins/git-extras", from:oh-my-zsh
 zplug "plugins/cp", from:oh-my-zsh
-zplug "plugins/docker", from:oh-my-zsh, if:"(( $+commands[docker] ))"
-zplug "plugins/docker-compose", from:oh-my-zsh
 zplug "plugins/fzf", from:oh-my-zsh
 zplug "plugins/sudo", from:oh-my-zsh 
 
