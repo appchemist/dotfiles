@@ -31,8 +31,6 @@
         ]
       }
     ],
-    "PreToolUse": [
-    ],
     "Stop": [
       {
         "hooks": [
