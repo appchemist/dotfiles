@@ -119,7 +119,7 @@ const gitSegment = (cwd, worktreeLabel) => {
 
 const modelSegment = (model) => {
   const name = model?.display_name || model?.id || "claude";
-  return paint(C.bold + C.cyan, name.slice(-20));
+  return paint(C.bold + C.cyan, name.slice(-40));
 };
 
 const styleSegment = (style) => {
