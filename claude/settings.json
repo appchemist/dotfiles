@@ -17,8 +17,13 @@
         ]
       },
       {
-        "type": "command",
-        "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh PreToolUse"
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh PreToolUse"
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
