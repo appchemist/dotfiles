@@ -63,6 +63,26 @@
 
 ---
 
+# Tmux Environment
+
+## Detection
+- `$TMUX` is set inside a tmux session (path to the socket); if empty, you are outside tmux
+- When outside tmux, do not run commands targeting tmux panes — there is no current session to target
+
+## Tools (read-only inspection)
+- `tmux list-panes -a -F '#{pane_id} #{pane_current_command} #{pane_title}'` — enumerate panes
+- `tmux capture-pane -t <pane_id> -p | tail -n <N>` — read pane output
+- `tmux display-message -t <pane_id> -p '#{pane_dead}'` — check whether a pane is alive
+
+## Tools (mutating — use with care)
+- `tmux send-keys -t <pane_id> '<cmd>' Enter` — send input to a pane. Verify the target first; this can clobber another user's or agent's in-progress work
+
+## Hands-off areas
+- `tmux-agent-status` hooks (`PreToolUse` / `UserPromptSubmit` / `Stop` / `Notification`) are invoked by the harness automatically — never call them directly
+- For team / teammate operations (spawning claude in multiple panes, `SendMessage`, etc.), follow the `team-setup` skill rather than driving tmux by hand
+
+---
+
 # CLAUDE.md Authoring
 > How to write and maintain CLAUDE.md files in any project.
 
