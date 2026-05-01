@@ -60,3 +60,18 @@
 
 # Skill Usage Rules
 - Always inform the user which skill(s) you are about to use before using them
+
+---
+
+# CLAUDE.md Authoring
+> How to write and maintain CLAUDE.md files in any project.
+
+## Scope and Placement
+- **Project-wide rules and constraints** → write in the project root `CLAUDE.md`
+- **Directory-specific rules and constraints** → write in that directory's own `CLAUDE.md`
+- Claude auto-loads parent `CLAUDE.md` files; nested files should only add or override — never duplicate parent rules
+
+## Maintenance
+- Keep `CLAUDE.md` in sync with the codebase — update it in the same change that modifies code, commands, structure, or workflows
+- Outdated guidance is worse than missing guidance — remove rules that no longer apply
+- When introducing a new convention, gotcha, or workflow, capture it in the appropriate `CLAUDE.md` (root vs. nested) at the time of the change, not later
