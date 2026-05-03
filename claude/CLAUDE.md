@@ -1,5 +1,9 @@
-# General Principles (all tasks)
+# Core Principles (always apply, no exceptions)
+> These are non-negotiable and apply to every task regardless of domain. When other rules below seem to conflict with these, these win.
+
 - **Ask, don't assume**: if requirements or context are unclear, ask before proceeding — never guess or infer silently
+- **Don't hide confusion**: when stuck or uncertain, say so explicitly — never paper over ambiguity with plausible-looking output
+- **Surface tradeoffs**: when a decision involves competing options, name the tradeoff and the chosen side instead of presenting one path silently
 
 ---
 
@@ -25,6 +29,7 @@
 - **Flat over Nested**: use early returns and guard clauses instead of deep nesting
 - **Delete, don't comment out**: remove dead code; version control preserves history
 - **Minimize mutable state**: prefer immutable data structures where practical
+- **Match existing style**: follow the conventions already present in the file/module (formatting, naming, patterns) — never impose personal preferences on a foreign codebase
 
 ## Development Workflow
 - When `plan.md` exists in the project, treat it as the authoritative task list
@@ -56,6 +61,10 @@
 - Commit structural and behavioral changes separately — never mix them
 - Prefer small, frequent commits over large ones
 
+## Code Tooling
+- **LSP first**: for code analysis and development (definitions, references, symbols, types, diagnostics), prefer the language's LSP over text search — fall back to grep/find only for what LSPs don't cover (comments, docs, build scripts, config files)
+- Active LSPs are listed in `~/.claude/settings.json` under `enabledPlugins` (example: jdtls, swift, clangd, gopls, kotlin, lua, pyright, typescript)
+
 ---
 
 # Skill Usage Rules
@@ -83,8 +92,8 @@
 
 ---
 
-# CLAUDE.md Authoring
-> How to write and maintain CLAUDE.md files in any project.
+# Documentation Maintenance
+> How to write and maintain `CLAUDE.md` and project docs.
 
 ## Scope and Placement
 - **Project-wide rules and constraints** → write in the project root `CLAUDE.md`
@@ -93,5 +102,6 @@
 
 ## Maintenance
 - Keep `CLAUDE.md` in sync with the codebase — update it in the same change that modifies code, commands, structure, or workflows
+- After any change, also update related project docs (README, design docs, runbooks, ADRs) — docs must move with the code, not lag behind
 - Outdated guidance is worse than missing guidance — remove rules that no longer apply
 - When introducing a new convention, gotcha, or workflow, capture it in the appropriate `CLAUDE.md` (root vs. nested) at the time of the change, not later

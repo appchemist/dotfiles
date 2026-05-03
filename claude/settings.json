@@ -3,7 +3,6 @@
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
     "CLAUDE_CODE_SPAWN_BACKEND": "tmux"
   },
-  "teammateMode": "tmux",
   "includeCoAuthoredBy": false,
   "hooks": {
     "PreToolUse": [
@@ -74,5 +73,7 @@
     "typescript-lsp@claude-plugins-official": true,
     "claude-md-management@claude-plugins-official": true
   },
-  "effortLevel": "high"
+  "effortLevel": "high",
+  "teammateMode": "tmux",
+  "model": "sonnet"
 }
