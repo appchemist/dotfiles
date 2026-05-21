@@ -75,5 +75,5 @@
   },
   "effortLevel": "high",
   "teammateMode": "tmux",
-  "model": "sonnet"
+  "agentPushNotifEnabled": true
 }
