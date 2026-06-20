@@ -99,7 +99,34 @@ install_sdkman() {
     fi
 }
 
-# 의존성 설치 (Homebrew, Oh My Zsh, Powerlevel10k, SDKMAN)
+# qmd (로컬 검색 CLI) 설치 — Node 런타임 필요 (Brewfile의 node)
+install_qmd() {
+    if ! command -v npm &> /dev/null; then
+        log_error "npm을 찾을 수 없습니다. Brewfile의 node 설치를 먼저 확인하세요. qmd 설치를 건너뜁니다."
+        return 0
+    fi
+
+    if ! command -v qmd &> /dev/null; then
+        log_info "qmd 설치 중..."
+        npm install -g @tobilu/qmd
+    else
+        log_info "qmd가 이미 설치되어 있습니다."
+    fi
+}
+
+# Claude Code qmd 플러그인 설치
+install_qmd_plugin() {
+    if ! command -v claude &> /dev/null; then
+        log_error "claude CLI를 찾을 수 없습니다. qmd 플러그인 설치를 건너뜁니다."
+        return 0
+    fi
+
+    log_info "Claude Code qmd 플러그인 설치 중..."
+    claude plugin marketplace add tobi/qmd
+    claude plugin install qmd@qmd
+}
+
+# 의존성 설치 (Homebrew, Oh My Zsh, Powerlevel10k, SDKMAN, qmd)
 install_dependencies() {
     install_homebrew
     install_brew_packages
@@ -107,6 +134,8 @@ install_dependencies() {
     install_powerlevel10k
     install_tpm
     install_sdkman
+    install_qmd
+    install_qmd_plugin
 }
 
 # dotfiles 심볼릭 링크 생성
@@ -193,7 +222,7 @@ case "${1:-}" in
         echo "Options:"
         echo "  (no option)   전체 설치 실행"
         echo "  --link-only   dotfiles 심볼릭 링크만 생성"
-        echo "  --deps-only   의존성만 설치 (Homebrew, Oh My Zsh, Powerlevel10k, SDKMAN)"
+        echo "  --deps-only   의존성만 설치 (Homebrew, Oh My Zsh, Powerlevel10k, SDKMAN, qmd)"
         echo "  --dirs-only   홈 디렉토리 구조만 생성"
         echo "  --help        도움말 출력"
         ;;
