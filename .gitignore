@@ -20,3 +20,4 @@ claude/*
 !claude/settings.json
 !claude/scripts
 !claude/hud
+/gitconfig
