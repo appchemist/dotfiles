@@ -10,7 +10,6 @@
 # Documentation
 - Use Markdown format for all documents
 - Use Mermaid for all diagrams
-- **Reuse a source's own figures/tables when summarizing it**: when summarizing or drawing on a PDF (or similar source) that already contains a figure, diagram, or table that carries the point, reuse the original asset (embed the capture, transcribe the table) instead of recreating it as a new graph or table. Build your own only when the original is insufficient — and then it must convey the content or meaning *better* than the original, not merely restate it. (This qualifies "Use Mermaid for all diagrams" above: don't redraw what the source already shows well.)
 
 ---
 
