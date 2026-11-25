@@ -16,6 +16,7 @@ brew "gradle"
 brew "tmux"
 brew "zoxide"
 brew "sesh"
+brew "herdr"
 
 cask "google-chrome"
 cask "alfred"
