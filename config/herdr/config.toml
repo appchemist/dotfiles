@@ -2,11 +2,11 @@ onboarding = false
 [keys]
 prefix = "ctrl+a"
 
-split_vertical = ["prefix+|", "prefix+v"]
+split_vertical = "prefix+|"
 split_horizontal = "prefix+minus"
 
-previous_tab = ["prefix+ctrl+h", "prefix+p"]
-next_tab = ["prefix+ctrl+l", "prefix+n"]
+previous_tab = "prefix+p"
+next_tab = "prefix+n"
 
 resize_pane_left = "prefix+shift+h"
 resize_pane_down = "prefix+shift+j"
@@ -18,12 +18,41 @@ swap_pane_down = "prefix+alt+j"
 swap_pane_up = "prefix+alt+k"
 swap_pane_right = "prefix+alt+l"
 
-workspace_picker = ["prefix+ctrl+t", "prefix+w"]
-goto = ["prefix+ctrl+c", "prefix+g"]
+workspace_picker = "prefix+w"
+goto = "prefix+g"
 
-rename_tab = ["prefix+comma", "prefix+shift+t"]
-detach = ["prefix+d", "prefix+q"]
+rename_tab = ["prefix+comma"]
+detach = ["prefix+d"]
 
-previous_agent = "prefix+["
-next_agent = "prefix+]"
+previous_agent = "prefix+ctrl+["
+next_agent = "prefix+ctrl+]"
 copy_mode = "prefix+shift+["
+
+[[keys.command]]
+key = "prefix+r"
+type = "plugin_action"
+command = "persiyanov.reviewr.toggle"
+
+[[keys.command]]
+key = "prefix+a"
+type = "plugin_action"
+command = "annotate.capture"
+description = "annotate text"
+
+[[keys.command]]
+key = "prefix+f"
+type = "plugin_action"
+command = "herdr-file-viewer.open-file-viewer"
+description = "open file viewer in split"
+
+[[keys.command]]
+key = "prefix+ctrl+k"
+type = "plugin_action"
+command = "herdr-bar.open"
+description = "command bar"
+
+[[keys.command]]
+key = "prefix+ctrl+p"
+type = "plugin_action"
+command = "ray.plugin-manager.open"
+description = "open plugin manager"
