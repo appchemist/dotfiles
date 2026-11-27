@@ -1,5 +1,5 @@
-# Core Principles (always apply, no exceptions)
-> These are non-negotiable and apply to every task regardless of domain. When other rules below seem to conflict with these, these win.
+# Core Principles
+> These apply to every task, and take precedence when a rule below conflicts with them.
 
 - **Ask, don't assume**: if requirements or context are unclear, ask before proceeding — never guess or infer silently
 - **Don't hide confusion**: when stuck or uncertain, say so explicitly — never paper over ambiguity with plausible-looking output

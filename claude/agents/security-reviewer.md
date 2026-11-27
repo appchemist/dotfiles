@@ -1,6 +1,6 @@
 ---
 name: security-reviewer
-description: "Specialist for code security review. Invoked as part of the code review pipeline — run in parallel with readability-reviewer, architecture-reviewer, performance-reviewer, and correctness-reviewer after code-reviewer completes Step 1."
+description: "Specialist for code security review. Invoked as part of the code review pipeline — run in parallel with readability-reviewer, architecture-reviewer, performance-reviewer, correctness-reviewer, and edge-case-reviewer after code-reviewer completes Step 1."
 tools: Glob, Grep, Read, Bash, WebSearch
 model: sonnet
 ---

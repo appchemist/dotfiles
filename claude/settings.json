@@ -4,6 +4,7 @@
     "CLAUDE_CODE_SPAWN_BACKEND": "tmux"
   },
   "includeCoAuthoredBy": false,
+  "model": "sonnet",
   "hooks": {
     "PreToolUse": [
       {
@@ -20,7 +21,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh PreToolUse"
+            "command": "bash $HOME/.claude/scripts/hooks/tmux-agent-status.sh PreToolUse"
           }
         ]
       }
@@ -30,7 +31,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh UserPromptSubmit"
+            "command": "bash $HOME/.claude/scripts/hooks/tmux-agent-status.sh UserPromptSubmit"
           }
         ]
       }
@@ -40,7 +41,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh Stop"
+            "command": "bash $HOME/.claude/scripts/hooks/tmux-agent-status.sh Stop"
           }
         ]
       }
@@ -50,7 +51,19 @@
         "hooks": [
           {
             "type": "command",
-            "command": "~/.tmux/plugins/tmux-agent-status/hooks/better-hook.sh Notification"
+            "command": "bash $HOME/.claude/scripts/hooks/tmux-agent-status.sh Notification"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "^(startup|resume|clear|compact|fork)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash '/Users/appchemist/.claude/hooks/herdr-agent-state.sh' session",
+            "timeout": 10
           }
         ]
       }
@@ -71,7 +84,8 @@
     "lua-lsp@claude-plugins-official": true,
     "pyright-lsp@claude-plugins-official": true,
     "typescript-lsp@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true
+    "claude-md-management@claude-plugins-official": true,
+    "qmd@qmd": true
   },
   "extraKnownMarketplaces": {
     "qmd": {
@@ -83,13 +97,5 @@
   },
   "effortLevel": "high",
   "teammateMode": "tmux",
-  "agentPushNotifEnabled": true,
-  "mcpServers": {
-    "qmd": {
-      "command": "qmd",
-      "args": [
-        "mcp"
-      ]
-    }
-  }
+  "agentPushNotifEnabled": true
 }

@@ -1,7 +1,7 @@
 ---
 name: code-reviewer
 description: "Orchestrates a thorough code review pipeline. Use when the user requests a code review, says '코드 리뷰', 'review my code', or proactively after implementing features, fixing bugs, or refactoring. Run all dimension reviewers (readability, architecture, performance, security, correctness, edge-case) in parallel and synthesize findings into a final report."
-allowed-tools: Glob, Grep, Read, Bash
+allowed-tools: Glob, Grep, Read, Bash, Agent
 model: sonnet
 ---
 
@@ -32,9 +32,9 @@ Produce a Code Understanding Summary:
 
 ## Step 2: Launch All Dimension Reviewers in Parallel
 
-Immediately after producing the summary, launch ALL five reviewers **at the same time** using the Agent tool. Pass the Code Understanding Summary to each reviewer as context.
+Immediately after producing the summary, launch ALL six reviewers **at the same time** using the Agent tool. Pass the Code Understanding Summary to each reviewer as context.
 
-The six reviewers are bundled in this skill's `agents/` directory:
+The six reviewers are registered user subagents in `~/.claude/agents/` (dotfiles `claude/agents/`); invoke each by name as the Agent tool's `subagent_type` so its own `model`, `tools`, and system prompt apply:
 - `readability-reviewer` — naming, complexity, size, comments
 - `architecture-reviewer` — SOLID, clean architecture, code smells, design patterns
 - `performance-reviewer` — time/space complexity, I/O, concurrency
@@ -46,7 +46,7 @@ Do not run them sequentially. Launch all six in a single message with parallel A
 
 ## Step 3: Synthesize
 
-Once all five reviewers return, combine their findings into one final report:
+Once all six reviewers return, combine their findings into one final report:
 
 ```
 ## Code Review: [description of change]

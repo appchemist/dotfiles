@@ -7,7 +7,7 @@ allowed-tools: Read, Write, Glob
 
 # TDD Plan Generator
 
-구현할 기능을 분석하여 `tdd-cycle-executor`가 사용할 `plan.md`를 생성합니다.
+구현할 기능을 분석하여 TDD 사이클의 작업 목록으로 쓸 `plan.md`를 생성합니다.
 
 ## 워크플로우
 

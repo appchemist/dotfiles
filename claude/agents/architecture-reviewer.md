@@ -1,6 +1,6 @@
 ---
 name: architecture-reviewer
-description: "Specialist for code architecture review. Invoked as part of the code review pipeline — run in parallel with readability-reviewer, performance-reviewer, security-reviewer, and correctness-reviewer after code-reviewer completes Step 1."
+description: "Specialist for code architecture review. Invoked as part of the code review pipeline — run in parallel with readability-reviewer, performance-reviewer, security-reviewer, correctness-reviewer, and edge-case-reviewer after code-reviewer completes Step 1."
 tools: Glob, Grep, Read, Bash
 model: opus
 ---

@@ -1,6 +1,6 @@
 ---
 name: correctness-reviewer
-description: "Specialist for implementation correctness review. Invoked as part of the code review pipeline — run in parallel with readability-reviewer, architecture-reviewer, performance-reviewer, and security-reviewer after code-reviewer completes Step 1."
+description: "Specialist for implementation correctness review. Invoked as part of the code review pipeline — run in parallel with readability-reviewer, architecture-reviewer, performance-reviewer, security-reviewer, and edge-case-reviewer after code-reviewer completes Step 1."
 tools: Glob, Grep, Read, Bash
 model: opus
 ---
