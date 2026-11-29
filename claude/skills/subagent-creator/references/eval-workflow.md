@@ -34,7 +34,7 @@ Because the output is structured (a `.md` file with YAML frontmatter + a system 
 
 **System prompt assertions:**
 - "The system prompt opens with a clear role declaration"
-- "The system prompt includes numbered workflow steps"
+- "The system prompt states the agent's outcome, scope, and how it verifies its work"
 - "The system prompt includes an output format example"
 
 **Location assertions:**

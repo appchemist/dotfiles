@@ -93,7 +93,7 @@ Read the target agent `.md` file from top to bottom. Read `references/official-s
 
 **System prompt**:
 - [ ] is the role clear in the opening sentence?
-- [ ] are concrete workflow steps provided?
+- [ ] does it state the outcome, scope, and how to verify, with numbered steps only where order matters?
 - [ ] are prohibitions or safety boundaries stated when needed?
 - [ ] is an output format example included?
 
@@ -184,7 +184,7 @@ If an agent with the same name already exists, get user confirmation before over
 - this is how Claude decides when to delegate to the agent
 - include explicit trigger conditions: "Use proactively when..." or "Use when the user..."
 - examples and context improve delegation accuracy
-- make it slightly "pushy" — Claude tends to under-delegate, so lean toward specificity over brevity
+- make it slightly "pushy" about its trigger conditions and lean toward specificity over brevity
 
 **`tools`** (least privilege — justify each tool against its use in the system prompt):
 - static read: `Read, Grep, Glob` — for agents that only read files, never run commands
@@ -206,11 +206,9 @@ A well-structured system prompt looks like this:
 ```markdown
 You are a [clear role description].
 
-## Workflow
+## Task
 
-1. [first step]
-2. [second step]
-...
+[the outcome the agent owns, its scope, and how it verifies its work; number steps only where order matters, such as destructive or multi-stage operations]
 
 ## Core Principles
 
@@ -224,7 +222,7 @@ You are a [clear role description].
 
 Good system prompt principles:
 - declare the role clearly in the opening sentence
-- provide concrete workflow steps
+- state the outcome, scope, and how to verify; number steps only where order matters
 - state prohibitions when needed
 - include an output format example
 

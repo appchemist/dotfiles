@@ -93,5 +93,5 @@ Always use exactly this structure:
 
 - **MCP failure**: Fall back to WebFetch; if that also fails, explain why
 - **Fetch failure**: Explain the reason immediately and suggest alternatives (cache, archive, etc.)
-- **Very long documents**: Focus on key sections (intro, conclusion, headings) rather than reading everything
+- **Very long documents**: Map the whole document first (headings, intro, conclusion), then read the sections that carry its main claims in full; skim the rest. If coverage is incomplete, say which parts you reviewed and which you skipped instead of claiming full coverage
 - **Login-required pages**: Inform the user of the access barrier and suggest a dedicated MCP or public cache

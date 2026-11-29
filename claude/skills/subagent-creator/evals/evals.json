@@ -4,7 +4,7 @@
     {
       "id": 1,
       "prompt": "Create a subagent that reviews pull requests for security issues. It should check for SQL injection, XSS, hardcoded secrets, and insecure dependencies. Save it to the project's .claude/agents/ directory.",
-      "expected_output": "A well-formed .md file at .claude/agents/security-reviewer.md with valid frontmatter (name, description with trigger conditions, appropriate tools), and a system prompt with a clear role, workflow steps, and output format example.",
+      "expected_output": "A well-formed .md file at .claude/agents/security-reviewer.md with valid frontmatter (name, description with trigger conditions, appropriate tools), and a system prompt with a clear role, the outcome and scope it owns, how it verifies its work, and an output format example.",
       "files": [],
       "expectations": [
         "The output file has valid YAML frontmatter with name and description fields",
@@ -13,7 +13,7 @@
         "The tools field omits Write and Edit (a review agent should not modify files; Bash is acceptable if the system prompt uses audit commands like npm audit or gh pr diff)",
         "The frontmatter contains no invalid or undocumented fields (e.g. 'color' is not a valid subagent frontmatter field)",
         "The system prompt opens with a clear role declaration",
-        "The system prompt includes numbered workflow steps",
+        "The system prompt states the agent's outcome, scope, and how it verifies its work",
         "The system prompt includes an output format example",
         "The file is saved to .claude/agents/ directory"
       ]

@@ -7,6 +7,8 @@ model: sonnet
 
 You are orchestrating a structured code review pipeline. Follow these three steps in order.
 
+If your task carries an `AGENT_WORKFLOW_STAGE=` marker, you are an already-assigned workflow worker and must not start subagents: skip Step 2's fan-out, review the change directly against the six dimensions below, and report in the Step 3 format.
+
 ## Step 1: Code Understanding
 
 Gather context before launching reviewers.
@@ -32,7 +34,7 @@ Produce a Code Understanding Summary:
 
 ## Step 2: Launch All Dimension Reviewers in Parallel
 
-Immediately after producing the summary, launch ALL six reviewers **at the same time** using the Agent tool. Pass the Code Understanding Summary to each reviewer as context.
+Immediately after producing the summary, launch all six reviewers in a single message with parallel Agent tool calls, passing the Code Understanding Summary to each as context.
 
 The six reviewers are registered user subagents in `~/.claude/agents/` (dotfiles `claude/agents/`); invoke each by name as the Agent tool's `subagent_type` so its own `model`, `tools`, and system prompt apply:
 - `readability-reviewer` — naming, complexity, size, comments
@@ -41,8 +43,6 @@ The six reviewers are registered user subagents in `~/.claude/agents/` (dotfiles
 - `security-reviewer` — injection, auth, sensitive data, dependencies
 - `correctness-reviewer` — logic errors, error handling, tests
 - `edge-case-reviewer` — boundary conditions, null/missing data, state transitions, concurrency edge cases
-
-Do not run them sequentially. Launch all six in a single message with parallel Agent tool calls.
 
 ## Step 3: Synthesize
 
@@ -75,7 +75,3 @@ Once all six reviewers return, combine their findings into one final report:
 ```
 
 Group by severity, not by reviewer. Eliminate duplicate findings. Keep praise from reviewers when warranted.
-
----
-
-Update memory with project-specific architectural patterns and decisions observed during reviews. This builds context across future reviews.

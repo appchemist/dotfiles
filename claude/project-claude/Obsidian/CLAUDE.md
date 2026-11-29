@@ -5,7 +5,7 @@ Portable, cross-cutting rules for writing and editing Obsidian (Markdown) notes 
 ## Documents & diagrams
 - Write all documents in **Markdown**.
 - Prefer **Mermaid** for diagrams (flow, sequence, relationship, graph). Use PlantUML only to extend an existing PlantUML block, or when explicitly asked.
-- **Reuse a source's own figures/tables when summarizing it**: when summarizing or drawing on a PDF (or similar source) that already contains a figure, diagram, or table that carries the point, reuse the original asset (embed the capture, transcribe the table) instead of recreating it as a new graph or table. Build your own only when the original is insufficient — and then it must convey the content or meaning *better* than the original, not merely restate it. (This qualifies "Mermaid for all diagrams" above: don't redraw what the source already shows well.)
+- **Reuse a source's own figures/tables when summarizing it**: when summarizing or drawing on a PDF (or similar source) that already contains a figure, diagram, or table that carries the point, reuse the original asset (embed the capture, transcribe the table) instead of recreating it as a new graph or table. Build your own only when the original is insufficient — and then it must convey the content or meaning *better* than the original, not merely restate it. (This qualifies the Mermaid preference above and the global Mermaid rule: don't redraw what the source already shows well.)
 
 ## Links
 - **Obsidian internal links**: when an Obsidian note references another Obsidian note, use an internal link (`[[wiki-link]]`), not plain text or a Markdown link.

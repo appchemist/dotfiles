@@ -19,7 +19,7 @@
 ## Code Quality Standards
 - **SOLID**: Single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion
 - **KISS**: Use the simplest solution that works
-- **DRY**: Eliminate duplication ruthlessly
+- **DRY**: Eliminate duplication
 - **YAGNI**: Do not implement anything not explicitly required — no speculative features, no "while we're at it" additions
 - **Explicit over Implicit**: clarity beats cleverness — avoid magic, prefer obvious output
 - **Principle of Least Astonishment**: output should behave as a reader would expect
@@ -69,26 +69,72 @@
 
 # Skill Usage Rules
 - Always inform the user which skill(s) you are about to use before using them
+- For OmniFocus, Markdown/Obsidian writing, and code review, use the local skill (`omnifocus`, `markdown`, `code-reviewer` in `~/.claude/skills/`) instead of the same-purpose `anthropic-skills:` (claude.ai-synced) or plugin skill, unless the user asks for a particular provider
+- The local `omnifocus` bans on deleting tasks and on changing their completion status (marking complete or reopening) apply to every OmniFocus skill, whichever provider is used
+- `code-reviewer` fans out to six reviewer subagents: do not use it from a worker assigned an `AGENT_WORKFLOW_STAGE` role — review directly, since stage workers must not start subagents
 
 ---
 
-# Tmux Environment
+# Environment-aware Agent Workflow
 
-## Detection
-- `$TMUX` is set inside a tmux session (path to the socket); if empty, you are outside tmux
-- When outside tmux, do not run commands targeting tmux panes — there is no current session to target
+For requested changes to code, configuration, or documentation, select the
+execution environment before starting work. This is the user's standing
+authorization for the sequential Claude Code workers below. Questions and
+read-only lookups do not require this workflow.
 
-## Tools (read-only inspection)
-- `tmux list-panes -a -F '#{pane_id} #{pane_current_command} #{pane_title}'` — enumerate panes
-- `tmux capture-pane -t <pane_id> -p | tail -n <N>` — read pane output
-- `tmux display-message -t <pane_id> -p '#{pane_dead}'` — check whether a pane is alive
+## Select exactly one environment
 
-## Tools (mutating — use with care)
-- `tmux send-keys -t <pane_id> '<cmd>' Enter` — send input to a pane. Verify the target first; this can clobber another user's or agent's in-progress work
+1. If `HERDR_ENV=1`, read and use the `herdr` skill.
+2. Otherwise, including inside tmux, use no multiplexer skill, start no
+   multiplexer workers, and handle the request directly with the current agent.
 
-## Hands-off areas
-- `tmux-agent-status` hooks (`PreToolUse` / `UserPromptSubmit` / `Stop` / `Notification`) are invoked by the harness automatically — never call them directly
-- For team / teammate operations (spawning claude in multiple panes, `SendMessage`, etc.), follow the `team-setup` skill rather than driving tmux by hand
+Detect from the current process environment, not installed binaries or a
+focused terminal. If the Herdr caller/session cannot be verified with the
+`herdr` skill's procedure, report the problem; do not target a different
+session or fall back to tmux.
+
+## Run the stages in order
+
+| Stage | Required result |
+|---|---|
+| Plan | Inspect the full requested scope, relevant instructions, dependencies, and existing changes; produce an implementation and validation plan before edits. |
+| Implement | Apply the plan, preserve unrelated work, and run appropriate checks; report changes and results. |
+| Review | Review the resulting diff and validation against the original request and plan; report actionable findings or explicitly confirm no findings. |
+
+Use separate interactive Claude Code sessions. Every stage uses
+`--permission-mode bypassPermissions` (bypass mode), including planning and
+review. Keep planning and review non-editing through their task instructions;
+do not replace bypass with Claude's `plan` permission mode. This setting is for
+each worker invocation, not a global default.
+
+Pass the original request, relevant constraints, working directory, and prior
+stage's result to the next worker. Wait for successful completion before
+starting the next stage. Return review findings to the implementation worker,
+then run the review stage again on the corrections before reporting completion.
+Do not silently substitute another permission mode; if bypass mode is
+unavailable, report it and stop dependent stages.
+
+## Prevent recursive orchestration
+
+Mark each worker's launch instructions and task prompt with
+`AGENT_WORKFLOW_STAGE=plan`, `implement`, or `review`. This is a role marker,
+not a requirement to change the process environment. A worker assigned one of
+these stages must perform that stage directly and must not launch this workflow,
+delegate it again, or start another worker, team, or subagent. This worker rule
+takes precedence over the environment routing above.
+
+The parent coordinates stages and reports the verified outcome. Bypass mode
+does not expand the user's requested task scope.
+
+## Multiplexer hooks
+
+- `tmux-agent-status` hooks are invoked by the harness automatically; never call them directly.
+
+## Claude Teams
+
+- Use the `team-setup` skill only when the user explicitly asks for Claude Code
+  Teams or teammates. This workflow never creates teams and does not rely on
+  `teammateMode` or `CLAUDE_CODE_SPAWN_BACKEND`.
 
 ---
 

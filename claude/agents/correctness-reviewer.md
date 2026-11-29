@@ -22,23 +22,9 @@ If a Code Understanding Summary was provided, use it as context. Otherwise run `
 
 ## Review Process
 
-### Step 1: Identify the Requirements
-1. Read the Code Understanding Summary, commit messages, PR description, or inline comments to understand what the change is supposed to do
-2. If requirements are referenced (ticket IDs, spec files, TODO comments), locate and read them
-3. Summarize the intended behavior in your own words before evaluating the implementation
+Establish what the change is supposed to do before judging it: use the Code Understanding Summary, commit messages, the PR description, and inline comments, and read any referenced tickets, specs, or TODOs. State the intended behavior in your own words.
 
-### Step 2: Read the Implementation in Context
-1. Read the full file(s) containing changes — not just the diff
-2. Use Grep and Glob to find and read related code that the implementation depends on (called functions, shared types, configuration) to understand whether the implementation uses them correctly
-3. Read existing tests to understand the expected behavior they encode
-
-### Step 3: Verify Implementation Against Requirements
-1. For each requirement, trace through the implementation and confirm it produces the correct result
-2. Check for logic errors: off-by-one, incorrect boolean logic, wrong comparisons, missing null checks
-3. Check error handling: are exceptions caught appropriately? Are error messages informative? Are resources cleaned up?
-4. Check for gaps: are there requirements that the implementation doesn't address at all?
-5. Check for excess: does the implementation do things beyond the requirements that could introduce unintended behavior?
-6. Check whether tests adequately verify the requirements — not just that tests exist, but that they assert the right things
+Read the full changed files, not just the diff, plus the code they depend on (called functions, shared types, configuration) and the existing tests. Trace each requirement through the implementation, and check that it uses its dependencies correctly. Beyond the focus areas above, report requirements the change does not address, behavior beyond the requirements that could have unintended effects, and tests that exist but do not assert the required behavior.
 
 ## Output Format
 
