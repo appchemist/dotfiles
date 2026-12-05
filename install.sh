@@ -132,7 +132,7 @@ install_dependencies() {
     install_brew_packages
     install_oh_my_zsh
     install_powerlevel10k
-    install_tpm
+#    install_tpm
     install_sdkman
     install_qmd
     install_qmd_plugin
@@ -149,7 +149,7 @@ setup_dotfiles() {
     create_symlink "$DOTFILES_DIR/gitignore_global" "$HOME/.gitignore_global"
     create_symlink "$DOTFILES_DIR/config" "$HOME/.config"
     create_symlink "$DOTFILES_DIR/claude" "$HOME/.claude"
-    create_symlink "$DOTFILES_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"
+#    create_symlink "$DOTFILES_DIR/tmux/tmux.conf" "$HOME/.tmux.conf"
     create_symlink "$DOTFILES_DIR/sesh" "$HOME/.config/sesh"
     create_symlink "$DOTFILES_DIR/sdkman/etc" "$HOME/.sdkman/etc"
 }

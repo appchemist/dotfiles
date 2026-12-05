@@ -22,45 +22,6 @@
             "command": "bash $HOME/.claude/scripts/hooks/java-version-check.sh"
           }
         ]
-      },
-      {
-        "matcher": "",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/scripts/hooks/tmux-agent-status.sh PreToolUse"
-          }
-        ]
-      }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/scripts/hooks/tmux-agent-status.sh UserPromptSubmit"
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/scripts/hooks/tmux-agent-status.sh Stop"
-          }
-        ]
-      }
-    ],
-    "Notification": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash $HOME/.claude/scripts/hooks/tmux-agent-status.sh Notification"
-          }
-        ]
       }
     ],
     "SessionStart": [
@@ -69,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "bash '/Users/appchemist/.claude/hooks/herdr-agent-state.sh' session",
+            "command": "bash '$HOME/.claude/hooks/herdr-agent-state.sh' session",
             "timeout": 10
           }
         ]
