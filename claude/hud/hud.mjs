@@ -122,6 +122,8 @@ const modelSegment = (model) => {
   return paint(C.bold + C.cyan, name.slice(-40));
 };
 
+const effortSegment = (effort) => (effort?.level ? paint(C.dim, `(${effort.level})`) : "");
+
 const styleSegment = (style) => {
   const name = style?.name;
   return name && name !== "default" ? paint(C.dim, `[${name}]`) : "";
@@ -192,6 +194,7 @@ const main = () => {
 
   const runtime = joinGroup([
     modelSegment(p.model),
+    effortSegment(p.effort),
     styleSegment(p.output_style),
     agentSegment(p.agent),
     vimSegment(p.vim),
