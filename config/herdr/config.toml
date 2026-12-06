@@ -75,6 +75,10 @@ type = "plugin_action"
 command = "ray.plugin-manager.open"
 description = "open plugin manager"
 
+[experimental]
+# prefix 입력 중 입력 소스를 ASCII로 전환해 한글 IME의 Shift 유실(ㅗ, ㅣ, ㅁ 등)을 막고, prefix 종료 후 원래 입력 소스로 복원한다.
+switch_ascii_input_source_in_prefix = true
+
 [ui]
 agent_panel_sort = "spaces"
 status_indicators = "dots"
