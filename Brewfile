@@ -21,6 +21,14 @@ brew "zoxide"
 brew "sesh"
 brew "herdr"
 
+# LSP
+brew "jdtls"                      # Java
+brew "gopls"                      # Go
+brew "pyright"                    # Python
+brew "typescript-language-server" # TypeScript / JavaScript
+brew "lua-language-server"        # Lua
+brew "llvm"                       # C / C++ (clangd, keg-only)
+
 cask "google-chrome"
 cask "alfred"
 cask "obsidian"
@@ -38,3 +46,4 @@ cask "claude"
 cask "claude-code"
 cask "codex"
 cask "visual-studio-code"
+cask "kotlin-lsp"
